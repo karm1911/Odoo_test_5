@@ -1,0 +1,130 @@
+{
+	"info": {
+		"_postman_id": "e7ff09df-23da-49f5-bcaf-a255273c8f3e",
+		"name": "Phase_5",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50226113",
+		"_collection_link": "https://karm-chauhan-it-987247.postman.co/workspace/93b36089-8507-4d79-8620-a46c1e353d0c/collection/50226113-e7ff09df-23da-49f5-bcaf-a255273c8f3e?action=share&source=collection_link&creator=50226113"
+	},
+	"item": [
+		{
+			"name": "authenticate",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"jsonrpc\": \"2.0\",\r\n  \"method\": \"call\",\r\n  \"params\": {\r\n    \"db\": \"wanbuffer_test_18\",\r\n    \"login\": \"admin\",\r\n    \"password\": \"admin\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8069/web/session/authenticate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8069",
+					"path": [
+						"web",
+						"session",
+						"authenticate"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"jsonrpc\": \"2.0\",\r\n    \"method\": \"call\",\r\n    \"params\": {\r\n        \"model\": \"school.teacher\",\r\n        \"method\": \"read\",\r\n        \"args\": [\r\n            [3], \r\n            [\r\n                \"name\", \r\n                \"subject\", \r\n                \"email\"\r\n            ] \r\n        ],\r\n        \"kwargs\": {}\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8069/api/v1/teachers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8069",
+					"path": [
+						"api",
+						"v1",
+						"teachers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "post",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"jsonrpc\": \"2.0\",\r\n    \"method\": \"call\",\r\n    \"params\": {\r\n        \"model\": \"school.teacher\",\r\n        \"method\": \"create\",\r\n        \"args\": [\r\n            [{\r\n                \"name\": \"teacher\",\r\n                \"subject\":\"Odoo\",\r\n                \"email\": \"teacherodoo@gmail.com\"\r\n            }]\r\n        ],\r\n        \"kwargs\": {\r\n            \"context\": {\r\n                \"lang\": \"en_US\",\r\n                \"tz\": \"Asia/Kolkata\",\r\n                \"uid\": 2,\r\n                \"allowed_company_ids\": [1]\r\n            }\r\n        }\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8069/web/dataset/call_kw",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8069",
+					"path": [
+						"web",
+						"dataset",
+						"call_kw"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
